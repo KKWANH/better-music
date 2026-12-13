@@ -17,6 +17,7 @@
   const TARGETS = [
     'ytmusic-two-row-item-renderer .image-wrapper',
     'ytmusic-responsive-list-item-renderer',
+    'ytmusic-multi-row-list-item-renderer',
     'ytmusic-player-queue-item',
     'ytmusic-guide-entry-renderer tp-yt-paper-item',
     'ytmusic-app-layout > [slot="player-bar"]',

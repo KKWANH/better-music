@@ -700,6 +700,7 @@ ytmusic-two-row-item-renderer ytmusic-play-button-renderer:active {
    배경을 한 번에 바꾸지 않고, 뒤에 깔린 유리판이 0.32초에 걸쳐 서서히 떠오름.
    판 위에는 커서 자리의 빛이 같이 맺힘. */
 ytmusic-responsive-list-item-renderer,
+ytmusic-multi-row-list-item-renderer,
 ytmusic-player-queue-item,
 ytmusic-guide-entry-renderer tp-yt-paper-item {
   position: relative;
@@ -708,6 +709,7 @@ ytmusic-guide-entry-renderer tp-yt-paper-item {
   background: transparent !important;
 }
 ytmusic-responsive-list-item-renderer::before,
+ytmusic-multi-row-list-item-renderer::before,
 ytmusic-player-queue-item::before,
 ytmusic-guide-entry-renderer tp-yt-paper-item::before {
   content: '';
@@ -728,11 +730,13 @@ ytmusic-guide-entry-renderer tp-yt-paper-item::before {
   transition: opacity var(--m-base) var(--m-ease);
 }
 ytmusic-responsive-list-item-renderer:hover::before,
+ytmusic-multi-row-list-item-renderer:hover::before,
 ytmusic-player-queue-item:hover::before,
 ytmusic-guide-entry-renderer:hover tp-yt-paper-item::before {
   opacity: 1;
 }
 ytmusic-responsive-list-item-renderer:active::before,
+ytmusic-multi-row-list-item-renderer:active::before,
 ytmusic-player-queue-item:active::before,
 ytmusic-guide-entry-renderer tp-yt-paper-item:active::before {
   opacity: 1;
@@ -1237,4 +1241,58 @@ ytmusic-search-box #suggestion-list {
   * {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- 12. 웹(music.youtube.com) 전용 보정 ----------
+   Pear에서는 album-color-theme 플러그인이 바탕을 앨범 색으로 칠해 줬지만
+   브라우저에는 그게 없으므로 테마가 직접 칠합니다.
+   바탕은 화면에 고정(fixed)이라 스크롤해도 이음새가 생기지 않습니다. */
+html {
+  background-color: var(--lg-base) !important;
+  background-image:
+    radial-gradient(
+      120% 75% at 12% -5%,
+      color-mix(in srgb, var(--lg-c1) 42%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 70% at 100% 0%,
+      color-mix(in srgb, var(--lg-c2) 26%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 60% at 60% 110%,
+      color-mix(in srgb, var(--lg-c3) 18%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--lg-c1) 16%, var(--lg-base)) 0%,
+      var(--lg-base) 75%
+    ) !important;
+  background-attachment: fixed !important;
+  transition: background-color 2.4s var(--m-ease);
+}
+/* 웹 홈 화면이 내용 높이만큼 까는 검은 그라데이션: 끝나는 지점에 경계선이 생겨서 제거 */
+ytmusic-browse-response .background-gradient,
+.background-gradient.ytmusic-browse-response {
+  display: none !important;
+}
+/* 아티스트·앨범 상단의 큰 배경 사진은 아래로 갈수록 바탕에 녹아들게 */
+#background.ytmusic-browse-response,
+ytmusic-fullbleed-thumbnail-renderer {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
+}
+/* "이어서 듣기" 같은 여러 줄 목록: 그림도 카드와 같은 확대 */
+ytmusic-multi-row-list-item-renderer {
+  padding: 6px !important;
+}
+ytmusic-multi-row-list-item-renderer ytmusic-thumbnail-renderer,
+ytmusic-multi-row-list-item-renderer .thumbnail img {
+  border-radius: var(--lg-r-art) !important;
+  transition: transform var(--m-move) var(--m-move-ease);
+}
+ytmusic-multi-row-list-item-renderer:hover ytmusic-thumbnail-renderer {
+  transform: scale(1.03);
 }
