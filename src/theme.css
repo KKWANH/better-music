@@ -187,8 +187,11 @@ ytmusic-search-box #suggestion-list {
 #guide-wrapper,
 ytmusic-app-layout > #mini-guide-background,
 #mini-guide-background {
-  background: rgba(255, 255, 255, 0.035) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: rgba(16, 16, 20, 0.5) !important;
+  border-right: 0.5px solid rgba(255, 255, 255, 0.08) !important;
+  /* 바탕 색을 과하게 끌어올리지 않도록 채도는 낮게 */
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(120%) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(120%) !important;
 }
 #guide-wrapper #guide-content,
 tp-yt-app-drawer #contentContainer {
