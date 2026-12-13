@@ -1,3 +1,7 @@
+> **2026-12-14 업데이트** — Pear 의존을 걷어냈습니다. 지금 구조는 README의 Layout 표를 보세요.
+> 테마는 `src/theme.css`, 움직임은 `src/glass.js`, 앨범 색은 `src/album-color.js`(Pear의 album-color-theme 플러그인 대체),
+> 1차 배포 형태는 `extension/`(Chrome 확장, MV3). 아래 Pear 빌드·설치 내용은 기록으로 남겨 둡니다(첫 커밋에 원본 플러그인 소스).
+
 # 인수인계: Liquid Glass (Pear Desktop 플러그인) → earprint
 
 이 메모는 다른 Claude 세션에서 만든 작업을 earprint 세션으로 넘기기 위한 것입니다. 같이 첨부한 `liquid-glass-plugin.zip`에 소스 전체가 들어 있습니다.

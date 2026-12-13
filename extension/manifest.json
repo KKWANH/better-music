@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Better Music — Liquid Glass for YouTube Music",
+  "short_name": "Better Music",
+  "version": "0.1.0",
+  "description": "An Apple-style Liquid Glass theme for YouTube Music, with a living background that follows the album art.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Better Music",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://music.youtube.com/*",
+    "https://i.ytimg.com/*",
+    "https://lh3.googleusercontent.com/*",
+    "https://yt3.ggpht.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["glass.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/PretendardVariable.woff2"],
+      "matches": ["https://music.youtube.com/*"]
+    }
+  ]
+}

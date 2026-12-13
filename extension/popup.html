@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Better Music</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font: 13px/1.38 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      }
+      body {
+        margin: 0;
+        width: 260px;
+        background: #1c1c1e;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+      }
+      .text {
+        flex: 1;
+      }
+      .title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        color: rgba(235, 235, 245, 0.6);
+        margin-top: 2px;
+      }
+      .switch {
+        position: relative;
+        width: 51px;
+        height: 31px;
+        flex: none;
+      }
+      .switch input {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .track {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: rgba(120, 120, 128, 0.32);
+        transition: background-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+        pointer-events: none;
+      }
+      .track::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      input:checked + .track {
+        background: #30d158;
+      }
+      input:checked + .track::after {
+        transform: translateX(20px);
+      }
+      input:focus-visible + .track {
+        outline: 2px solid #0a84ff;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .track,
+        .track::after {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <label class="row">
+      <span class="text">
+        <span class="title">Liquid Glass</span>
+        <span class="sub" id="status">Applies to music.youtube.com</span>
+      </span>
+      <span class="switch">
+        <input type="checkbox" id="enabled" role="switch" />
+        <span class="track"></span>
+      </span>
+    </label>
+    <script src="popup.js"></script>
+  </body>
+</html>
