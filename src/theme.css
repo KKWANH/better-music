@@ -1251,8 +1251,8 @@ html {
   background-color: var(--lg-base) !important;
   background-image:
     radial-gradient(
-      120% 75% at 12% -5%,
-      color-mix(in srgb, var(--lg-c1) 42%, transparent),
+      110% 70% at 45% -10%,
+      color-mix(in srgb, var(--lg-c1) 30%, transparent),
       transparent 62%
     ),
     radial-gradient(
@@ -1267,7 +1267,7 @@ html {
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--lg-c1) 16%, var(--lg-base)) 0%,
+      color-mix(in srgb, var(--lg-c1) 10%, var(--lg-base)) 0%,
       var(--lg-base) 75%
     ) !important;
   background-attachment: fixed !important;
