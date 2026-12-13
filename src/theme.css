@@ -1273,10 +1273,11 @@ html {
   background-attachment: fixed !important;
   transition: background-color 2.4s var(--m-ease);
 }
-/* 웹 홈 화면이 내용 높이만큼 까는 검은 그라데이션: 끝나는 지점에 경계선이 생겨서 제거 */
+/* 웹 홈 화면이 내용 높이만큼 까는 검은 그라데이션: 끝나는 지점에 경계선이 생겨서 칠만 제거
+   (이 div가 내용 전체를 감싸고 있으므로 숨기면 안 됨) */
 ytmusic-browse-response .background-gradient,
 .background-gradient.ytmusic-browse-response {
-  display: none !important;
+  background: none !important;
 }
 /* 아티스트·앨범 상단의 큰 배경 사진은 아래로 갈수록 바탕에 녹아들게 */
 #background.ytmusic-browse-response,
