@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Better Music — Liquid Glass for YouTube Music",
   "short_name": "Better Music",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An Apple-style Liquid Glass theme for YouTube Music, with a living background that follows the album art.",
   "icons": {
     "16": "icons/icon-16.png",
