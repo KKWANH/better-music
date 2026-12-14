@@ -59,6 +59,7 @@
     send({ type: 'theme', on: true });
     loadFont();
     glass.start();
+    announce();
     lastArt = '';
     checkArt();
     artTimer = setInterval(checkArt, POLL_MS);
@@ -74,6 +75,23 @@
     clearInterval(artTimer);
     artTimer = 0;
     document.removeEventListener('loadeddata', onMedia, true);
+  };
+
+  // 켜졌다는 작은 알림을 잠깐 보여 줌
+  const announce = () => {
+    const show = () => {
+      document.getElementById('bm-loaded')?.remove();
+      const pill = document.createElement('div');
+      pill.id = 'bm-loaded';
+      pill.setAttribute('role', 'status');
+      pill.append(document.createElement('i'), 'Liquid Glass 켜짐');
+      document.body.appendChild(pill);
+      requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.add('bm-show')));
+      setTimeout(() => pill.classList.remove('bm-show'), 2200);
+      setTimeout(() => pill.remove(), 3000);
+    };
+    if (document.body) show();
+    else document.addEventListener('DOMContentLoaded', show, { once: true });
   };
 
   const apply = (value) => (value === false ? turnOff() : turnOn());

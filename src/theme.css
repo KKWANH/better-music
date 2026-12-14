@@ -135,13 +135,14 @@ ytmusic-app-layout > #nav-bar-background,
   display: none !important;
 }
 
-/* 로고: 'Music' 글자는 잘라내고 아이콘만 */
+/* 로고: 워드마크를 잘라 쓰면 원 안의 재생 삼각형이 아래로 쳐져 보여서
+   같은 모양을 직접 그림. 삼각형은 무게중심이 원의 정중앙에 오도록 배치 */
 ytmusic-logo img.logo,
 ytmusic-logo picture img {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='12' fill='%23ff0033'/><circle cx='12' cy='12' r='6.6' fill='none' stroke='%23fff' stroke-width='1.3'/><path d='M10.4 9.3v5.4l4.7-2.7z' fill='%23fff'/></svg>") !important;
   width: 24px !important;
   height: 24px !important;
-  object-fit: cover !important;
-  object-position: left center !important;
+  object-fit: contain !important;
   transition: transform var(--m-move) var(--m-move-ease);
 }
 
@@ -724,26 +725,26 @@ ytmusic-guide-entry-renderer tp-yt-paper-item::before {
   background:
     radial-gradient(
       220px circle at var(--lg-x, 50%) var(--lg-y, 50%),
-      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.07),
       transparent 70%
     ),
-    var(--ap-fill-4);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
-  opacity: 0;
+    var(--ap-fill-4) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08) !important;
+  opacity: 0 !important;
   transition: opacity var(--m-base) var(--m-ease);
 }
 ytmusic-responsive-list-item-renderer:hover::before,
 ytmusic-multi-row-list-item-renderer:hover::before,
 ytmusic-player-queue-item:hover::before,
 ytmusic-guide-entry-renderer:hover tp-yt-paper-item::before {
-  opacity: 1;
+  opacity: 1 !important;
 }
 ytmusic-responsive-list-item-renderer:active::before,
 ytmusic-multi-row-list-item-renderer:active::before,
 ytmusic-player-queue-item:active::before,
 ytmusic-guide-entry-renderer tp-yt-paper-item:active::before {
-  opacity: 1;
-  background-color: var(--ap-fill-3);
+  opacity: 1 !important;
+  background-color: var(--ap-fill-3) !important;
 }
 /* 지금 위치/재생 중 항목은 판이 계속 떠 있음 */
 ytmusic-guide-entry-renderer[active] tp-yt-paper-item::before,
@@ -1299,4 +1300,66 @@ ytmusic-multi-row-list-item-renderer .thumbnail img {
 }
 ytmusic-multi-row-list-item-renderer:hover ytmusic-thumbnail-renderer {
   transform: scale(1.03);
+}
+
+/* 사이드바 재생목록의 재생 버튼: 아이콘이 원 안에서 오른쪽으로 2px 밀려 있어 정중앙으로 */
+ytmusic-guide-entry-renderer ytmusic-play-button-renderer .content-wrapper {
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+}
+ytmusic-guide-entry-renderer ytmusic-play-button-renderer yt-icon {
+  margin: 0 !important;
+  position: static !important;
+  transform: none !important;
+}
+
+/* 토스트: 오른쪽만 남던 여백을 왼쪽과 맞춤 */
+tp-yt-paper-toast {
+  padding: 6px 6px 6px 16px !important;
+  min-width: 0 !important;
+}
+tp-yt-paper-toast yt-icon-button,
+tp-yt-paper-toast button-view-model,
+tp-yt-paper-toast yt-button-renderer {
+  margin-right: 0 !important;
+}
+
+/* 확장이 켜졌음을 알리는 작은 알림 (content.js가 띄움) */
+#bm-loaded {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: 2147483001;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: rgba(30, 30, 32, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.18),
+    0 10px 30px rgba(0, 0, 0, 0.4);
+  color: var(--ap-label);
+  font: 500 13px/18px var(--lg-font);
+  letter-spacing: -0.08px;
+  pointer-events: none;
+  translate: -50% -8px;
+  opacity: 0;
+  transition:
+    opacity var(--m-base) var(--m-ease),
+    translate var(--m-move) var(--m-move-ease);
+}
+#bm-loaded.bm-show {
+  opacity: 1;
+  translate: -50% 0;
+}
+#bm-loaded i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
 }
