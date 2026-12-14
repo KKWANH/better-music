@@ -65,3 +65,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   return false;
 });
+
+// ---- dev hot swap (only sent by --dev builds) ----
+// 디스크의 theme.css가 바뀌면 빼고 다시 넣음: 새로고침 없이 바로 반영
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type !== 'dev-reload' || sender.tab?.id === undefined) return false;
+  const target = { tabId: sender.tab.id, frameIds: [sender.frameId ?? 0] };
+  const css = { target, files: [THEME_FILE], origin: 'AUTHOR' };
+  chrome.scripting.removeCSS(css).finally(() => chrome.scripting.insertCSS(css));
+  return false;
+});
