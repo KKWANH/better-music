@@ -34,7 +34,9 @@ No dependencies. Requires Node 18+ and `zip`.
 | `src/album-color.js` | Album art → one representative colour (dominant hue). |
 | `src/fonts/` | Pretendard Variable (SIL OFL 1.1), bundled so it works under any page CSP. |
 | `extension/` | Manifest V3 shell: service worker, content script, popup. |
-| `HANDOFF.md` | Design rules, YouTube Music DOM pitfalls, history (started as a Pear Desktop plugin). |
+| `agents/` | Multi-agent collaboration workspace, architecture docs, design tokens, session logs. |
+| `AGENTS.md` | Core instructions and invariants for AI agents. |
+| `HANDOFF.md` | Historical notes from Pear Desktop plugin transition. |
 
 ## Roadmap
 
