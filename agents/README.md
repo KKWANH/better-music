@@ -11,12 +11,14 @@ agents/
 ├── DESIGN_SYSTEM.md        # 모션 곡선, 지속시간, 간격, 타이포그래피, 주요 표면 규격
 ├── YTM_DOM_PITFALLS.md     # YouTube Music DOM 함정 및 예외 처리 가이드
 ├── STRATEGY.md             # 정책 준수, 오픈소스 및 상업화(earprint 연계) 전략
+├── WINDOWS_TEST_GUIDE.md   # Windows 환경 빌드 및 브라우저 실기 테스트 계획/가이드
 ├── templates/
 │   └── SESSION_RECORD.md   # 새 작업 세션 기록용 표준 템플릿
 └── history/
     ├── INDEX.md            # 전체 작업 세션 목록
     ├── 2026-12-14_pear_to_extension_core.md
-    └── 2026-12-15_agent_framework_and_strategy.md
+    ├── 2026-12-15_agent_framework_and_strategy.md
+    └── 2026-12-15_windows_build_and_test.md
 ```
 
 ## 에이전트 협업 수칙

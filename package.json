@@ -1,0 +1,15 @@
+{
+  "name": "better-music",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "An Apple-style Liquid Glass theme for YouTube Music",
+  "scripts": {
+    "build": "node scripts/build-extension.mjs",
+    "dev": "node scripts/build-extension.mjs --dev"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

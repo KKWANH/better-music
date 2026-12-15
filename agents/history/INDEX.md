@@ -6,3 +6,4 @@
 |---|---|---|---|---|
 | 2026-12-14 | [Pear 플러그인에서 독립 확장 프로그램/공유 코어로 분리](2026-12-14_pear_to_extension_core.md) | Claude | `src/*`, `extension/*`, `scripts/*` | 완료 |
 | 2026-12-15 | [AI 에이전트 협업 체계 구축 및 프로젝트 방향성/정책 전략 수립](2026-12-15_agent_framework_and_strategy.md) | Devin | `AGENTS.md`, `agents/*`, `HANDOFF.md` | 완료 |
+| 2026-12-15 | [Windows 환경 빌드 지원 및 실기 테스트 계획 수립](2026-12-15_windows_build_and_test.md) | Devin | `scripts/*`, `package.json`, `agents/WINDOWS_TEST_GUIDE.md` | 완료 |

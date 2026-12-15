@@ -16,6 +16,7 @@ Better Music은 YouTube Music(music.youtube.com)을 위한 Apple 스타일의 Li
 - `agents/DESIGN_SYSTEM.md`: 모션 커브, 토큰, 여백(4px 배수), 타이포그래피, 하단 플레이어 바 규격
 - `agents/YTM_DOM_PITFALLS.md`: YouTube Music Polymer 섀도우 DOM 및 셀렉터 충돌 방지 규칙
 - `agents/STRATEGY.md`: 플랫폼 정책 분석 및 오픈소스/상업화 로드맵
+- `agents/WINDOWS_TEST_GUIDE.md`: Windows 환경 빌드 및 브라우저 실기 테스트 가이드
 - `agents/history/INDEX.md`: 이전 작업 이력 및 세션 인수인계 기록
 
 ## 3. 핵심 아키텍처 불변식 (Invariants)

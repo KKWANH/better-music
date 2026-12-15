@@ -1,6 +1,7 @@
 // Build the browser extension into dist/extension and zip it for the Chrome Web Store.
 // No dependencies: node scripts/build-extension.mjs
 
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -34,6 +35,36 @@ if (dev) {
 }
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
+const createZip = (zipFile, targetDir) => {
+  try {
+    execFileSync('zip', ['-qr', zipFile, '.'], { cwd: targetDir, stdio: 'ignore' });
+    return;
+  } catch {}
+
+  if (process.platform === 'win32') {
+    const tarCmd = existsSync('C:\\Windows\\System32\\tar.exe')
+      ? 'C:\\Windows\\System32\\tar.exe'
+      : 'tar.exe';
+    try {
+      execFileSync(tarCmd, ['-a', '-c', '-f', zipFile, '-C', targetDir, '.'], { stdio: 'ignore' });
+      return;
+    } catch {}
+
+    execFileSync(
+      'powershell',
+      [
+        '-NoProfile',
+        '-Command',
+        `Compress-Archive -Path '${targetDir.replace(/'/g, "''")}/*' -DestinationPath '${zipFile.replace(/'/g, "''")}' -Force`,
+      ],
+      { stdio: 'ignore' }
+    );
+    return;
+  }
+
+  throw new Error('No zip utility found. Please install zip or tar.');
+};
+
 const zip = join(root, 'dist', `better-music-extension-${manifest.version}${dev ? '-dev' : ''}.zip`);
-execFileSync('zip', ['-qr', zip, '.'], { cwd: out });
+createZip(zip, out);
 console.log(`built ${out}\nzipped ${zip}`);
